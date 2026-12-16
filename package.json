@@ -1,0 +1,30 @@
+{
+  "name": "applier",
+  "version": "0.2.0",
+  "description": "Smart form auto-filler. Turns your own documents into a facts table, fills web forms from it, asks when unsure, and remembers your answers.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt --browser firefox",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "compile": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:detection": "vitest run tests/detection.test.ts",
+    "test:fill": "vitest run tests/fill.test.ts",
+    "test:facts": "vitest run tests/facts.test.ts",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "dexie": "^4.4.7"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.7",
+    "happy-dom": "^21.0.4",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.0",
+    "wxt": "^0.21.5"
+  }
+}

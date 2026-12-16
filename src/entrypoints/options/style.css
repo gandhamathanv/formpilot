@@ -1,0 +1,46 @@
+:root { color-scheme: light dark }
+* { box-sizing: border-box }
+body { margin: 0; font: 14px system-ui, -apple-system, sans-serif; color: #0f172a; background: #f8fafc; line-height: 1.5 }
+@media (prefers-color-scheme: dark) { body { background: #020617; color: #e2e8f0 } }
+header { display: flex; align-items: center; gap: 16px; padding: 14px 28px; background: #111827; color: #fff }
+header strong { font-size: 16px }
+nav { display: flex; gap: 6px }
+.tab { background: rgba(255,255,255,.1); color: #e2e8f0; border: none; padding: 7px 14px; border-radius: 8px; font: inherit; cursor: pointer }
+.tab.active { background: #fff; color: #0f172a }
+main { max-width: 760px; margin: 0 auto; padding: 24px 20px }
+h2 { font-size: 17px; margin: 24px 0 8px }
+.hint { color: #64748b; font-size: 13px; margin: 4px 0 12px }
+.grid { display: grid; gap: 12px; margin-bottom: 12px }
+.block { display: flex; flex-direction: column; gap: 4px }
+.block span { font-size: 12px; color: #64748b }
+.block em { color: #94a3b8; font-style: normal }
+input, select, textarea { font: inherit; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: inherit; width: 100% }
+@media (prefers-color-scheme: dark) { input, select, textarea { background: #1e293b; border-color: #334155 } }
+textarea { min-height: 120px; font-family: ui-monospace, monospace; font-size: 12px; resize: vertical }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: end }
+button { font: inherit; cursor: pointer; border: none; border-radius: 8px; padding: 9px 14px }
+.primary { background: #111827; color: #fff }
+.primary:hover { background: #000 }
+.ghost { background: #f1f5f9; color: #334155 }
+.ghost:hover { background: #e2e8f0 }
+@media (prefers-color-scheme: dark) { .ghost { background: #1e293b; color: #e2e8f0 } .ghost:hover { background: #334155 } }
+.rowform { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 }
+.rowform input { flex: 1; min-width: 200px }
+.status { font-size: 13px; color: #2563eb; min-height: 1em; margin: 8px 0 }
+.muted { color: #64748b; font-weight: 400; font-size: 13px }
+.cardlist { margin: 8px 0; display: flex; flex-direction: column; gap: 8px }
+.card { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px }
+@media (prefers-color-scheme: dark) { .card { background: #0f172a; border-color: #1e293b } }
+.card .meta { font-size: 12px; color: #64748b }
+.card .grow { flex: 1 }
+.card .name { font-weight: 600 }
+.card .tag { font-size: 11px; background: #eff6ff; color: #1e40af; padding: 2px 8px; border-radius: 999px }
+.tag.active { background: #dcfce7; color: #166534 }
+.card button { padding: 5px 10px; font-size: 12px; background: #fef2f2; color: #b91c1c }
+.card button.ghost { background: #eff6ff; color: #1e40af }
+.qa { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: start; padding: 10px 14px; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px }
+@media (prefers-color-scheme: dark) { .qa { background: #0f172a; border-color: #1e293b } }
+.qa .q { font-weight: 600; font-size: 13px; word-break: break-word }
+.qa .a { font-size: 13px; color: #475569; word-break: break-word; white-space: pre-wrap }
+@media (prefers-color-scheme: dark) { .qa .a { color: #94a3b8 } }
+.empty { color: #94a3b8; font-style: italic; padding: 12px 0 }

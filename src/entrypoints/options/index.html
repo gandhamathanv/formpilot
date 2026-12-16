@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>FormPilot — Setup</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <strong>⚡ FormPilot</strong>
+      <nav>
+        <button data-tab="setup" class="tab active">Setup</button>
+        <button data-tab="profiles" class="tab">Profiles &amp; knowledge</button>
+        <button data-tab="learned" class="tab">Learned answers</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- SETUP -->
+      <section data-panel="setup">
+        <h2>Provider &amp; encryption</h2>
+        <p class="hint">
+          You enter your API key here at runtime; it is encrypted with a passphrase you choose and stored
+          only in this browser. Keys are never in the source or in env files.
+        </p>
+
+        <div class="grid">
+          <label class="block">
+            <span>Provider</span>
+            <select id="provider"></select>
+          </label>
+          <label class="block">
+            <span>Base URL <em>(optional override; for self-hosted gateways / custom / local)</em></span>
+            <input id="baseUrl" type="url" placeholder="https://… or http://localhost:11434/v1" />
+          </label>
+          <label class="block">
+            <span>Classifier model <em>(reads the form: “what does this field ask?”)</em></span>
+            <input id="classifierModel" type="text" placeholder="provider default" />
+          </label>
+          <label class="block">
+            <span>Answer model <em>(answers from your knowledge, context-only)</em></span>
+            <input id="answerModel" type="text" placeholder="provider default" />
+          </label>
+          <label class="block">
+            <span>API key <em>(stored encrypted; leave blank to keep existing)</em></span>
+            <input id="apiKey" type="password" autocomplete="off" placeholder="sk-…" />
+          </label>
+          <datalist id="modelHints"></datalist>
+          <div class="grid">
+            <label class="block">
+              <span>Passphrase <em id="passHint">set one to encrypt your key</em></span>
+              <input id="passphrase" type="password" autocomplete="new-password" />
+            </label>
+            <div class="actions">
+              <button id="saveSetup" class="primary">Save setup</button>
+              <button id="unlock" class="ghost">Unlock</button>
+              <button id="lockNow" class="ghost">Lock now</button>
+              <button id="test" class="ghost">Test connection</button>
+            </div>
+          </div>
+        </div>
+        <p id="setupStatus" class="status"></p>
+        <p class="hint">Models are free-text — type any model name your provider supports. The default models below are suggestions.</p>
+      </section>
+
+      <!-- PROFILES -->
+      <section data-panel="profiles" hidden>
+        <h2>Profiles</h2>
+        <p class="hint">Each profile is a separate knowledge base (e.g. one per persona, such as Personal or Work). Switch the active profile from the toolbar popup.</p>
+        <div id="profileList" class="cardlist"></div>
+        <form id="newProfile" class="rowform">
+          <input id="profileName" type="text" placeholder="New profile name (e.g. Personal)" />
+          <button type="submit" class="primary">Create</button>
+        </form>
+
+        <h2>Documents <span id="kbProfile" class="muted"></span></h2>
+        <p class="hint">Each imported document is converted by AI into a structured facts table (contact info, skills, projects…) that is used to fill forms. Plain text, Markdown, or .txt/.md files.</p>
+        <form id="importDoc" class="rowform">
+          <input id="docName" type="text" placeholder="Document name (e.g. About me)" />
+          <input id="docFile" type="file" accept=".txt,.md,.text" />
+          <button type="submit" class="primary">Import</button>
+        </form>
+        <textarea id="docText" placeholder="…or paste document text here and click Import"></textarea>
+        <div id="docList" class="cardlist"></div>
+      </section>
+
+      <!-- LEARNED -->
+      <section data-panel="learned" hidden>
+        <h2>Learned answers <span id="learnedProfile" class="muted"></span></h2>
+        <p class="hint">Answers you typed in the review panel are saved per profile and reused on similar questions next time. Delete to forget.</p>
+        <div id="learnedList" class="cardlist"></div>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
